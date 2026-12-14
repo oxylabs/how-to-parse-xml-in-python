@@ -9,6 +9,20 @@ How to Parse XML in Python
 <a href="https://discord.gg/Pds3gBmKMH"><img src="https://img.shields.io/badge/💬_Discord-5865F2?style=for-the-badge" alt="Discord"></a>
 <a href="https://www.youtube.com/@oxylabs"><img src="https://img.shields.io/badge/▶️_YouTube-FF0000?style=for-the-badge" alt="YouTube"></a>
 
+- [Introduction](#introduction)
+- [What is XML?](#what-is-xml)
+- [What is DOM?](#what-is-dom)
+- [What is XML parsing?](#what-is-xml-parsing)
+- [Built-in Python libraries for parsing XML](#built-in-python-libraries-for-parsing-xml)
+- [How do I parse an XML file?](#how-do-i-parse-an-xml-file)
+- [Parsing Invalid XML](#parsing-invalid-xml)
+- [Conclusion](#conclusion)
+- [Practical use cases](#practical-use-cases)
+- [Why choose Oxylabs?](#why-choose-oxylabs)
+- [Frequently asked questions](#frequently-asked-questions)
+- [Learn more](#learn-more)
+- [Contacts](#contacts)
+
 Introduction
 ------------
 
@@ -253,8 +267,28 @@ Conclusion
 
 This tutorial has equipped you with a thorough understanding of XML parsing in Python. You have explored various parsing models, delved into the standard library and third-party parsers, and learned about declarative parsing and safe XML parsing practices. With this knowledge, you are now empowered to choose the most suitable XML parser for your needs and handle XML data effectively and efficiently in your Python projects. Last but not least, whenever dealing with XML documents you must pay extra attention as some XML documents can be malicious. Python's standard XML libraries aren't secured enough to protect against such maliciously crafted XML files. To learn more about the vulnerabilities and risks read the official Python XML library [documentation](https://docs.python.org/3/library/xml.html#xml-vulnerabilities).
 
-Frequently asked questions
---------------------------
+## Practical use cases
+
+| Use case | What you learn |
+| --- | --- |
+| Reading an XML file | `minidom` and `ElementTree` opening a document and walking its nodes |
+| Element access | Tags, attributes and text pulled out by name and by path |
+| XML to a dictionary | A document turned into a Python `dict` for easier downstream handling |
+| Saving to CSV | Parsed records written out as rows with the `csv` module |
+| Invalid XML | Preprocessing the document as a string, or switching to a tolerant parser |
+| Choosing a parser | `minidom`, `ElementTree`, `lxml` and Beautiful Soup compared on speed and API |
+
+## Why choose Oxylabs?
+
+- **Access handled for you:** JavaScript rendering, proxy rotation and traffic challenges are the service's problem, not your code's.
+- **Built for scale:** the same infrastructure behind millions of daily requests, with a 195+ country proxy pool underneath.
+- **Output you can use:** Markdown, HTML, structured JSON or a screenshot, chosen per request.
+- **Pay for results, not attempts:** you are charged for successfully delivered results — see [pricing](https://oxylabs.io/products/web-api/scrape/pricing?utm_source=github&utm_medium=referral&utm_content=how-to-parse-xml-in-python&groupid=877).
+- **Support around the clock:** 24/7 support, trusted by 15,000+ clients globally.
+
+To evaluate our products before purchasing, you may request a free trial by submitting an inquiry. Free trials are subject to approval and involve no upfront commitment.
+
+## Frequently asked questions
 
 ### 1. Is Python good for file parsing?
 
@@ -267,3 +301,29 @@ Python's built-in XML library provides multiple sub-modules and libraries with d
 ### 3. Which is the fastest XML parsing library?
 
 `lxml` is arguably the fastest XML parsing library with support for Xpath, XSLT & XML Schema standards. it's the Python binding for the C libraries [libxml2](https://en.wikipedia.org/wiki/Libxml2) and [libxslt](https://en.wikipedia.org/wiki/Libxslt). This library is not only fast but also packs a familiar interface as ElementTree API with the broadest spectrum of functionalities. It's also compatible with Python's ElementTree. Many libraries such as Beautiful Soup can also utilize the `lxml` parser under the hood to get a performance boost.
+
+### 4. What do I do with XML that will not parse?
+
+Strict parsers reject a document on the first unescaped `&`, unclosed tag or stray character. Two
+routes work: clean the document as a string before parsing it, or hand it to a tolerant parser such
+as Beautiful Soup with the `lxml-xml` feature, which recovers from malformed markup. Both are shown
+under [Parsing Invalid XML](#parsing-invalid-xml).
+
+### 5. Should I parse XML myself or have an API return structured data?
+
+Parse it yourself when the XML is already in hand — a sitemap, an RSS feed, a configuration file or
+an API response. The parsing is the easy part; collecting the documents at scale is what takes the
+work. [Web API](https://oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=how-to-parse-xml-in-python&groupid=877) handles the fetching, rendering and retries, and can return parsed
+JSON directly, which removes the parsing step for supported targets.
+
+## Learn more
+
+- [Web API](https://oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=how-to-parse-xml-in-python&groupid=877) — managed fetching, rendering and parsing, and its [documentation](https://developers.oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=how-to-parse-xml-in-python&groupid=877)
+- [XML parsing documentation](https://docs.python.org/3/library/xml.html) — the Python standard library reference, including its security notes
+- [Residential Proxies](https://oxylabs.io/products/residential-proxy-pool?utm_source=github&utm_medium=referral&utm_content=how-to-parse-xml-in-python&groupid=877) — for collecting the documents in the first place
+- [Pricing](https://oxylabs.io/products/web-api/scrape/pricing?utm_source=github&utm_medium=referral&utm_content=how-to-parse-xml-in-python&groupid=877)
+- [Web scraping tutorials](https://github.com/oxylabs/web-scraping-tutorials) — the full index of Oxylabs tutorial repositories
+
+## Contacts
+
+If you have questions or need support, reach out at [support@oxylabs.io](mailto:support@oxylabs.io), through live chat on the [Oxylabs Dashboard](https://dashboard.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=how-to-parse-xml-in-python&groupid=877), or join our [Discord community](https://discord.gg/Pds3gBmKMH). You can also watch on [YouTube](https://www.youtube.com/@oxylabs) and follow Oxylabs on [GitHub](https://github.com/oxylabs). For enterprise inquiries, contact your dedicated account manager.
